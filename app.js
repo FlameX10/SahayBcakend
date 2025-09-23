@@ -13,7 +13,7 @@ app.use(express.json());                       // Parse JSON body
 app.use(express.urlencoded({ extended: true })); // Parse form data
 app.use(express.static("public"));             // Serve static files
 app.use(cookieParser());                       // Parse cookies
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));                // Allow cross-origin requests
+app.use(cors({ origin:["http://localhost:5173","https://sahaynew.netlify.app"], credentials: true }));                // Allow cross-origin requests
 
 
 
