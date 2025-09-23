@@ -13,9 +13,9 @@ import { verifyJWT } from "../middleware/auth.middleware.js";
 const router = Router();
 
 // Protected routes (require JWT verification)
-router.get("/",  getAllCounselors);
-router.get("/college/:collegeId",  getCounselorsByCollege);
-router.get("/:id", getCounselorById);
+router.get("/", verifyJWT, getAllCounselors);
+router.get("/college/:collegeId", verifyJWT, getCounselorsByCollege);
+router.get("/:id", verifyJWT, getCounselorById);
 router.post("/", verifyJWT, createCounselor);
 router.put("/:id", verifyJWT, updateCounselor);
 router.put("/:id/status", verifyJWT, updateCounselorStatus);
